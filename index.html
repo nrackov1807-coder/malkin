@@ -34,7 +34,7 @@ let history=[],busy=false,gen=0;
 function add(cls,text){const d=document.createElement("div");d.className="m "+cls;d.textContent=text;$("log").append(d);$("log").scrollTop=1e9;return d}
 function reset(name){gen++;history=[];busy=false;$("s").disabled=false;$("log").textContent="";add("a","Привет"+(name?", "+name:"")+"! Я Малкин. О чём поговорим?")}
 function show(on){for(const i of ["log","f","new","out"])$(i).hidden=!on;$("auth").hidden=on}
-fetch("/api/me").then(r=>r.json()).then(m=>{show(!!m.user);if(m.user)reset(m.user.name);$("g").hidden=!m.google;$("v").hidden=!m.vk;
+fetch("/api/me").then(r=>r.json()).then(m=>{show(!!m.user);if(m.user)reset(m.user.name);
  if(location.search.includes("error"))$("err").textContent="Войти не получилось. Попробуйте ещё раз."});
 $("new").onclick=()=>reset();
 $("out").onclick=async()=>{await fetch("/logout",{method:"POST"});location.href="/"};
